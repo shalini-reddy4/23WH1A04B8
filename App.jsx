@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 function Pbox() {
   const [noti, setNoti] = useState([]);
-  const [load, setLoad] = useState(true);
+
 
   useEffect(() => {
     async function getNoti() {
@@ -17,10 +17,7 @@ function Pbox() {
             }
           }
         );
-
-        if (!response.ok) {
-          throw new Error(`HTTP Error: ${response.status}`);
-        }
+      
 
         const data = await response.json();
 
@@ -31,10 +28,6 @@ function Pbox() {
           News: 40
         };
 
-        const unreadNoti = data.notifications.filter(
-          n => !n.read
-        );
-
         const topNoti = unreadNoti
           .map(notification => ({
             ...notification,
@@ -44,16 +37,7 @@ function Pbox() {
           .slice(0, 5);
 
         setNoti(topNoti);
-      } catch (error) {
-        console.error("Error fetching notifications:", error);
-      } finally {
-        setLoad(false);
-      }
-    }
-
-    getNoti();
-  }, []);
-
+    
 
   return (
     <div>
